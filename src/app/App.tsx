@@ -97,26 +97,26 @@ export default function App() {
         <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-[#2a9d8f]/5 rounded-full blur-[80px]"></div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50rem] h-[50rem] bg-[#c9943e]/5 rounded-full blur-[120px]"></div>
 
-        {/* Ornate corner global frames */}
-        <div className="absolute top-0 left-0 w-32 h-32 border-t-4 border-l-4 border-[#c9943e]/20 m-6"></div>
-        <div className="absolute top-0 right-0 w-32 h-32 border-t-4 border-r-4 border-[#c9943e]/20 m-6"></div>
-        <div className="absolute bottom-0 left-0 w-32 h-32 border-b-4 border-l-4 border-[#c9943e]/20 m-6"></div>
-        <div className="absolute bottom-0 right-0 w-32 h-32 border-b-4 border-r-4 border-[#c9943e]/20 m-6"></div>
+        {/* Ornate corner global frames - hidden on mobile */}
+        <div className="absolute top-0 left-0 w-32 h-32 border-t-4 border-l-4 border-[#c9943e]/20 m-6 hidden lg:block"></div>
+        <div className="absolute top-0 right-0 w-32 h-32 border-t-4 border-r-4 border-[#c9943e]/20 m-6 hidden lg:block"></div>
+        <div className="absolute bottom-0 left-0 w-32 h-32 border-b-4 border-l-4 border-[#c9943e]/20 m-6 hidden lg:block"></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 border-b-4 border-r-4 border-[#c9943e]/20 m-6 hidden lg:block"></div>
       </div>
 
       <div className="relative z-10 w-full max-w-[1440px] min-h-screen lg:min-h-0 lg:h-screen lg:max-h-[900px] mx-auto flex flex-col lg:grid lg:grid-cols-12 gap-6 p-6 xl:p-8 overflow-y-auto lg:overflow-hidden">
         {/* Left Column: Chat */}
-        <div className="lg:col-span-3 h-[500px] lg:h-full min-h-0 flex flex-col">
+        <div className="lg:col-span-3 h-[60vh] lg:h-full min-h-0 flex flex-col">
           <ChatColumn messages={messages} onSend={handleSend} isLoading={isLoading} />
         </div>
 
         {/* Center Column: Portrait */}
-        <div className="lg:col-span-6 h-[650px] lg:h-full min-h-0 flex flex-col overflow-y-auto">
+        <div className="lg:col-span-6 h-[70vh] lg:h-full min-h-0 flex flex-col overflow-y-auto">
           <PortraitColumn score={score} />
         </div>
 
         {/* Right Column: Social Feed */}
-        <div className="lg:col-span-3 h-[500px] lg:h-full min-h-0 flex flex-col">
+        <div className="lg:col-span-3 h-[50vh] lg:h-full min-h-0 flex flex-col">
           <SocialColumn posts={posts} />
         </div>
       </div>

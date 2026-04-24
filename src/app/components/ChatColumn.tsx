@@ -1,5 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { OrnateFrame } from './OrnateFrame';
+import { TypewriterText } from './TypewriterText';
 import { Send, MessageSquare } from 'lucide-react';
 import type { ChatMessage } from '../App';
 
@@ -35,11 +36,11 @@ export function ChatColumn({ messages, onSend, isLoading }: ChatColumnProps) {
       </div>
 
       {/* Message List */}
-      <div className="flex-1 overflow-y-auto space-y-4 pr-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#c9943e]/30 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#c9943e]/50">
-        {messages.map((msg) => (
+      <div className="flex-1 overflow-y-auto touch-pan-y space-y-4 pr-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#c9943e]/30 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#c9943e]/50">
+        {messages.map((msg, idx) => (
           <div
             key={msg.id}
-            className={`flex gap-3 ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
+            className={`flex gap-3 animate-in fade-in slide-in-from-bottom-2 duration-300 ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
           >
             {/* Avatar */}
             <div className="flex-shrink-0 mt-1">
@@ -69,7 +70,11 @@ export function ChatColumn({ messages, onSend, isLoading }: ChatColumnProps) {
                     : 'bg-gradient-to-r from-[#c0392b]/15 to-[#1a0a0a]/60 border border-[#c0392b]/30 text-[#e0d6c8] rounded-tl-none'
                 }`}
               >
-                {msg.text}
+                {msg.sender === 'nono' && idx === messages.length - 1 && idx > 0 ? (
+                  <TypewriterText text={msg.text} speed={25} />
+                ) : (
+                  msg.text
+                )}
               </div>
             </div>
           </div>

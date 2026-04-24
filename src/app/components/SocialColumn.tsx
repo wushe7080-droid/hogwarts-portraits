@@ -22,7 +22,7 @@ export function SocialColumn({ posts }: SocialColumnProps) {
       </div>
 
       {/* Feed List */}
-      <div className="flex-1 overflow-y-auto space-y-4 pr-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#c9943e]/30 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#c9943e]/50">
+      <div className="flex-1 overflow-y-auto touch-pan-y space-y-4 pr-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#c9943e]/30 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#c9943e]/50">
 
         {posts.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16 text-center">
@@ -39,7 +39,7 @@ export function SocialColumn({ posts }: SocialColumnProps) {
         {posts.map((post) => (
           <div
             key={post.id}
-            className="group relative flex flex-col p-4 rounded-lg border border-[#c9943e]/20 bg-[#c9943e]/5 hover:bg-[#c9943e]/10 transition-all cursor-default overflow-hidden backdrop-blur-sm shadow-[0_4px_10px_rgba(0,0,0,0.5)]"
+            className="group relative flex flex-col p-4 rounded-lg border border-[#c9943e]/20 bg-[#c9943e]/5 hover:bg-[#c9943e]/10 transition-all cursor-default overflow-hidden backdrop-blur-sm shadow-[0_4px_10px_rgba(0,0,0,0.5)] animate-in fade-in slide-in-from-bottom-2 duration-300"
           >
             {/* Post Header */}
             <div className="flex items-center gap-3 mb-3">

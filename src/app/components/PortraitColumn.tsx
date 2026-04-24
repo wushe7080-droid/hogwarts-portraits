@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { OrnateFrame } from './OrnateFrame';
 
-const MOOD_MAP: Record<number, { label: string; emoji: string; image: string; glowColor: string }> = {
-  0: { label: '悲伤', emoji: '😢', image: '/images/sad.jpg', glowColor: 'rgba(108,122,137,0.3)' },
-  1: { label: '愤怒', emoji: '😠', image: '/images/angry.jpg', glowColor: 'rgba(192,57,43,0.4)' },
-  5: { label: '平静', emoji: '😌', image: '/images/neutral.jpg', glowColor: 'rgba(201,148,62,0.3)' },
-  10: { label: '开心', emoji: '😊', image: '/images/happy.jpg', glowColor: 'rgba(243,156,18,0.4)' },
+const MOOD_MAP: Record<number, { label: string; emoji: string; image: string; glowColor: string; glowShadow: string }> = {
+  0: { label: '悲伤', emoji: '😢', image: '/images/sad.jpg', glowColor: 'rgba(108,122,137,0.3)', glowShadow: '0 0 25px rgba(108,122,137,0.4), 0 0 50px rgba(108,122,137,0.15)' },
+  1: { label: '愤怒', emoji: '😠', image: '/images/angry.jpg', glowColor: 'rgba(192,57,43,0.4)', glowShadow: '0 0 30px rgba(192,57,43,0.5), 0 0 60px rgba(192,57,43,0.2)' },
+  5: { label: '平静', emoji: '😌', image: '/images/neutral.jpg', glowColor: 'rgba(201,148,62,0.3)', glowShadow: '0 0 20px rgba(201,148,62,0.25), 0 0 40px rgba(201,148,62,0.1)' },
+  10: { label: '开心', emoji: '😊', image: '/images/happy.jpg', glowColor: 'rgba(243,156,18,0.4)', glowShadow: '0 0 35px rgba(243,156,18,0.5), 0 0 70px rgba(243,156,18,0.2)' },
 };
 
 interface PortraitColumnProps {
@@ -50,7 +50,11 @@ export function PortraitColumn({ score }: PortraitColumnProps) {
           style={{ background: `radial-gradient(circle at center, ${mood.glowColor} 0%, transparent 60%)` }}
         ></div>
 
-        <OrnateFrame className="w-full max-w-sm h-3/4 mx-auto rounded-xl overflow-hidden shadow-[0_0_40px_rgba(201,148,62,0.15)]" innerClassName="p-0">
+        <OrnateFrame
+          className={`w-full max-w-sm h-3/4 mx-auto rounded-xl overflow-hidden transition-shadow duration-700 ${score === 5 ? 'portrait-breathe' : ''}`}
+          innerClassName="p-0"
+          style={{ boxShadow: mood.glowShadow }}
+        >
           <div className="relative w-full h-full">
             <img
               src={currentImage}
